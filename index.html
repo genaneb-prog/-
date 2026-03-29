@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настя: Воплощение Совершенства</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Manrope:wght@200;400;600&family=Prata&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #e2c08d;
+            --deep-black: #0a0a0a;
+            --soft-white: #f8f8f8;
+            --accent-bg: rgba(226, 192, 141, 0.05);
+            --transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background-color: var(--deep-black);
+            color: var(--soft-white);
+            font-family: 'Manrope', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Анимация появления при скролле */
+        .reveal { opacity: 0; transform: translateY(30px); transition: var(--transition); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* Навигация */
+        nav {
+            position: fixed; top: 0; width: 100%; z-index: 1000;
+            padding: 30px; display: flex; justify-content: center;
+            background: linear-gradient(to bottom, rgba(10,10,10,1), transparent);
+            font-family: 'Cinzel', serif; font-size: 0.7rem; letter-spacing: 3px;
+        }
+        nav a { color: var(--gold); text-decoration: none; margin: 0 15px; transition: 0.3s; opacity: 0.7; }
+        nav a:hover { opacity: 1; text-shadow: 0 0 10px var(--gold); }
+
+        section {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding: 100px 10%; position: relative;
+        }
+
+        .container { max-width: 900px; width: 100%; }
+
+        h1, h2 { 
+            font-family: 'Prata', serif; color: var(--gold); 
+            font-weight: 400; line-height: 1.2; margin-bottom: 30px;
+        }
+        
+        h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); text-align: center; }
+        h2 { font-size: clamp(1.8rem, 5vw, 2.8rem); margin-bottom: 40px; }
+
+        .subtitle {
+            font-family: 'Cinzel', serif; color: var(--gold);
+            letter-spacing: 5px; text-transform: uppercase; font-size: 0.9rem;
+            display: block; margin-bottom: 15px; opacity: 0.8;
+        }
+
+        p { font-size: 1.1rem; font-weight: 200; line-height: 1.9; color: rgba(248, 248, 248, 0.8); margin-bottom: 25px; }
+
+        /* Специфические блоки */
+        .glass-card {
+            background: var(--accent-bg); border: 1px solid rgba(226, 192, 141, 0.2);
+            padding: 50px; border-radius: 2px; position: relative;
+        }
+
+        .quote-block {
+            font-style: italic; font-family: 'Prata', serif;
+            font-size: 1.3rem; border-left: 2px solid var(--gold);
+            padding-left: 30px; margin: 40px 0; color: var(--gold);
+        }
+
+        /* Интерактивный Тест */
+        .quiz-card { background: #111; padding: 30px; margin-bottom: 20px; border-radius: 5px; text-align: left; }
+        .quiz-card p { font-weight: 600; color: var(--gold); margin-bottom: 20px; font-family: 'Prata', serif; }
+        
+        .options-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+        
+        .opt-btn {
+            background: transparent; border: 1px solid #333; color: #888;
+            padding: 12px; cursor: pointer; transition: 0.3s; font-family: 'Manrope', sans-serif;
+            font-size: 0.9rem; text-align: left;
+        }
+        .opt-btn:hover, .opt-btn.selected { border-color: var(--gold); color: var(--gold); background: rgba(226, 192, 141, 0.05); }
+
+        .submit-area { margin-top: 50px; text-align: center; }
+        .main-btn {
+            background: var(--gold); color: var(--deep-black);
+            padding: 20px 60px; border: none; font-family: 'Cinzel', serif;
+            font-weight: 700; cursor: pointer; transition: 0.4s; letter-spacing: 2px;
+        }
+        .main-btn:hover { letter-spacing: 4px; box-shadow: 0 0 30px rgba(226, 192, 141, 0.3); }
+
+        /* Фон */
+        .bg-glow {
+            position: fixed; width: 40vw; height: 40vw; background: radial-gradient(circle, rgba(226,192,141,0.05) 0%, transparent 70%);
+            top: -10vw; right: -10vw; z-index: -1; pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            section { padding: 80px 5%; }
+            .glass-card { padding: 25px; }
+            nav { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+    <nav>
+        <a href="#hero">Истина</a>
+        <a href="#heart">Сердце</a>
+        <a href="#aesthetics">Эстетика</a>
+        <a href="#mind">Интеллект</a>
+        <a href="#violin">Магия</a>
+        <a href="#friendship">Дружба</a>
+        <a href="#test">Адекватность</a>
+    </nav>
+
+    <section id="hero">
+        <div class="container reveal">
+            <span class="subtitle">Добро пожаловать в мир совершенства</span>
+            <h1>Неоспоримая истина</h1>
+            <p>Мир полон теорем, аксиом и гипотез. Но есть одна истина, которая не требует доказательств, хотя, как ни странно, в нашем обществе еще встречаются те, кто пребывает в заблуждении.</p>
+            <p>Этот сайт создан с одной целью: пролить свет на очевидное. Если вы когда-либо сомневались в великолепии Насти, пристегните ремни. Мы здесь, чтобы окончательно разъяснить эту простую, как всё гениальное, истину. Настенька — это не просто имя, это эталон, и пришло время признать это официально.</p>
+        </div>
+    </section>
+
+    <section id="heart">
+        <div class="container reveal">
+            <span class="subtitle">О доброте, которая согревает</span>
+            <h2>Сердце из чистого золота</h2>
+            <div class="glass-card">
+                <p>Говорят, что доброта — это язык, который могут слышать глухие и видеть слепые. В случае с нашей Настюшей, её доброта — это целая стихия.</p>
+                <p>Она из тех редких людей, чьего тепла хватает на всех вокруг. Это не просто вежливость, это искреннее умение сопереживать, поддерживать и освещать самые темные дни своим присутствием. Рядом с ней кажется, что мир чуточку лучше, чем он есть на самом деле. Настенька не просто «хороший человек», она — живое доказательство того, что бескорыстие всё еще существует.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="aesthetics">
+        <div class="container reveal">
+            <span class="subtitle">Красота, замирающая в мгновении</span>
+            <h2>Преступление против Эстетики<br>(Слишком красива)</h2>
+            <p>Описывать красоту Насти — задача для поэтов прошлых столетий, но мы попробуем. Это не только внешняя гармония, которая бросается в глаза с первой секунды. Это то, как она двигается, как улыбается и как сияют её глаза.</p>
+            <p style="color: var(--gold); font-family: 'Prata';">Настюша обладает тем редким магнетизмом, который невозможно подделать. Она — воплощение эстетики. В ней сочетаются нежность и сила, классическое изящество и современная яркость. Смотреть на неё — значит получать эстетическое удовольствие, доступное лишь ценителям истинного прекрасного.</p>
+        </div>
+    </section>
+
+    <section id="mind">
+        <div class="container reveal">
+            <span class="subtitle">Интеллект и чувство юмора</span>
+            <h2>Острый ум и искрометный смех</h2>
+            <p>Красота без ума — это просто картинка, но Настя — это целая библиотека в роскошном переплете. Её интеллект восхищает: она схватывает суть вещей на лету, обладает глубоким взглядом на мир и способна поддержать любой разговор.</p>
+            <p>Но что делает её ум по-настоящему убийственным оружием, так это чувство юмора. Настюш умеет шутить тонко, вовремя и невероятно харизматично. Её смех — лучший саундтрек для любого вечера. Она знает, когда нужно быть серьезной, а когда — одной фразой разрядить любую обстановку.</p>
+        </div>
+    </section>
+
+    <section id="violin" style="background: rgba(226, 192, 141, 0.02);">
+        <div class="container reveal">
+            <span class="subtitle">Гениальная скрипачка</span>
+            <h2>Магия четырёх струн</h2>
+            <p>Когда Настя берет в руки скрипку, время останавливается. Это не просто игра по нотам — это разговор души с вечностью.</p>
+            <p>Её талант граничит с магией. Каждое движение смычка, каждая вибрация струны под её пальцами превращается в чистую эмоцию. Настенька не просто исполняет музыку, она создает миры. Быть свидетелем её выступления — значит прикоснуться к настоящему искусству, которое заставляет сердце биться чаще. Это гениальность, облеченная в звук.</p>
+        </div>
+    </section>
+
+    <section id="friendship">
+        <div class="container reveal">
+            <span class="subtitle">Друг, которого не заслужил этот мир</span>
+            <h2>Тихая гавань дружбы</h2>
+            <p>Настя — это человек, который придет на помощь в три часа ночи, выслушает, поможет делом и никогда не попросит ничего взамен. Её преданность и самоотдача поражают. Она отдает всю себя, ничего не требуя в ответ, просто потому, что иначе не умеет.</p>
+            <div class="quote-block">
+                Настюш, быть твоим другом — это огромный дар. Ты делаешь так много, что иногда мне становится даже неловко. Мне очень неудобно и стыдно, что я порой только принимаю твою заботу. Пожалуйста, скажи мне — что я могу сделать для тебя? Я искренне хочу быть для тебя таким же полезным и надежным человеком, каким ты являешься для меня.
+            </div>
+        </div>
+    </section>
+
+    <section id="test">
+        <div class="container reveal">
+            <span class="subtitle">Финальный этап</span>
+            <h2>Тест на адекватность</h2>
+            <p style="text-align: center;">Проверьте свое знание Насти</p>
+            
+            <div id="quiz-content"></div>
+
+            <div class="submit-area">
+                <button class="main-btn" onclick="processResults()">Проверить адекватность</button>
+                <div id="final-res" style="margin-top: 30px; font-family: 'Cinzel'; color: var(--gold);"></div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Данные теста
+        const quizData = [
+            { q: "Каков масштаб доброты Насти?", a: 4, opts: ["Стандартный.", "Высокий.", "Невероятный.", "Абсолютный и безграничный.", "О ней слагают легенды."] },
+            { q: "Как влияет красота Насти на окружающих?", a: 4, opts: ["Приятно смотреть.", "Вызывает симпатию.", "Заставляет обернуться.", "Ослепляет и вдохновляет.", "Вызывает эстетический шок."] },
+            { q: "Уровень её чувства юмора?", a: 4, opts: ["Хороший.", "Остроумный.", "Смешной.", "Гениально-саркастичный.", "На уровне лучших стендаперов мира."] },
+            { q: "Настя со скрипкой — это...", a: 4, opts: ["Музыкант.", "Профессионал.", "Мастер.", "Магия и божественный звук.", "Восьмое чудо света."] },
+            { q: "Как Настя ведет себя в дружбе?", a: 4, opts: ["Честно.", "Доброжелательно.", "Активно.", "Героически и бескорыстно.", "Как лучший человек на планете."] },
+            { q: "Что она просит взамен за помощь?", a: 5, opts: ["Услугу.", "Внимание.", "Похвалу.", "Спасибо.", "Ровным счетом ничего."] },
+            { q: "Какую роль интеллект играет в её жизни?", a: 4, opts: ["Помогает в учебе.", "Просто есть.", "Она умнее среднего.", "Он является её мощнейшим инструментом и украшением.", "Она — ходячая энциклопедия мудрости."] },
+            { q: "В чем главный секрет Настюши?", a: 4, opts: ["В таланте.", "В красоте.", "В уме.", "В идеальном сочетании всех этих качеств.", "Секрет не раскрыт, это просто чудо."] },
+            { q: "Можно ли оспорить факт её великолепия?", a: 4, opts: ["Нет.", "Ни в коем случае.", "Это невозможно.", "Это запрещено законами логики.", "Попробуйте, но вы проиграете."] },
+            { q: "Главная цель этого сайта?", a: 3, opts: ["Информирование.", "Развлечение.", "Признание в том, что Настя лучшая, и поиск способа ей отплатить.", "Создание фан-клуба.", "Архивация величия."] }
+        ];
+
+        // Рендер теста
+        const quizContainer = document.getElementById('quiz-content');
+        quizData.forEach((data, qIdx) => {
+            const card = document.createElement('div');
+            card.className = 'quiz-card reveal';
+            card.innerHTML = `<p>${data.q}</p><div class="options-grid" id="q${qIdx}"></div>`;
+            quizContainer.appendChild(card);
+
+            const grid = card.querySelector('.options-grid');
+            data.opts.forEach((opt, oIdx) => {
+                const btn = document.createElement('button');
+                btn.className = 'opt-btn';
+                btn.innerText = opt;
+                btn.onclick = () => {
+                    grid.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('selected'));
+                    btn.classList.add('selected');
+                    btn.dataset.val = oIdx + 1;
+                };
+                grid.appendChild(btn);
+            });
+        });
+
+        // Функция проверки
+        function processResults() {
+            let score = 0;
+            quizData.forEach((data, idx) => {
+                const selected = document.querySelector(`#q${idx} .selected`);
+                if (selected && selected.dataset.val == data.a) score++;
+            });
+
+            const resDiv = document.getElementById('final-res');
+            if (score === 10) {
+                resDiv.innerText = "Истинная адекватность подтверждена. 10/10";
+            } else {
+                resDiv.innerText = `Ваш уровень осознания: ${score}/10. Рекомендуется перечитать разделы о магии и доброте.`;
+            }
+        }
+
+        // Эффект появления
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(r => {
+                var windowHeight = window.innerHeight;
+                var elementTop = r.getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) r.classList.add("active");
+            });
+        }
+        window.addEventListener("scroll", reveal);
+        reveal(); // Запуск при загрузке
+    </script>
+</body>
+</html>
